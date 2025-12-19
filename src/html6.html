@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    //전개연산자(배열)
+    // const arr1 = [1,2,3];
+    // const arr2 = [4,5,6];
+    // const arrsum = [...arr1, ...arr2];
+    // console.log(arrsum);
+
+    //전개연산자 -객체
+    // const ogj1 = {name:"김기자", age :20};
+    // const ogj2 ={...ogj1, job:"기자다"}
+    // console.log(obj2);
+
+    //함수에 parameter,argu, pros, 인자, 전달변수 사용 
+    // const numbers = [10, 20, 30];
+
+    // function sum(a,b,c){
+    //     return a+b+c;
+    // }
+
+    // console.log(sum(...numbers));
+
+    //rest 연산자
+    function dateAll(...args) {
+        console.log(args);
+        
+    }
+    dateAll("a,b,c");
+
+    //배열구조 분해
+    const [one, tow, tree, ...rest] = [1,2,3,4,5];
+    
+
+
+    </script>
+</body>
+</html>

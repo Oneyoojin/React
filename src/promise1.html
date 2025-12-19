@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+       // promis 기본 문법
+        // function chectAge(age){
+        //     return new Promise((resolve, reject) => {
+        //         if(age >= 20){
+        //             resolve ("성인입니다.")
+        //         } else{
+        //             reject("미성년자입니다.")
+        //         }
+        //     });
+        // }
+
+        // chectAge(30)
+        //     .then(result => {console.log("결과,", result)})
+        //     .catch(error => {console.log("에러", error) });
+
+
+        // setTimeout 비동기 처리
+        // function waitAndProc(){
+        //     return new Promise((resolve) => {
+        //     setTimeout(() => {
+        //         resolve("2초후 성공")
+        //         }, 2000)
+        //     });
+        // }
+
+        // waitAndProc().then((msg) => console.log("결과", msg));
+
+
+        // 3. 체이닝(연결)- 순차적인 작업 흐름. (순차적으로 잡아가려고 만드는 프로그램.)
+        // 3.1 데이터를 가져오는 비동기 함수.
+        function fetchData(){
+            return new Promise ((resolve, reject) =>{
+                resolve("rew data");
+            }, 2000);
+        }
+
+        //3-2 데이터를 파싱함수
+
+        function parseData(data){
+            console.log("데이터 파싱", data);
+            return `parsed(${data})`;
+        }
+        //3-3. 결과출력
+
+        function displayData(result){
+            console.log("결과출력", result);
+        }
+        //실행흐름
+        fetchData()
+            .then(msg => console.log("처음프로세스",msg))
+            .then((data) => parseData(data))
+            .then((result) => displayData(result))
+            .catch((err) => console.error("에러발생 : ", err));
+
+        // 4. Asunc /awaite 문법
+        function chectAge(age){
+            return new Promise((resolve, reject) =>{
+                if(age >= 20){
+                    resolve("성인입니다.");
+                }else{
+                    reject("미성년자입니다.");
+                }
+            });
+        }
+        async function run() {
+            try {
+                const msg = await checkAge(21);
+                console.log("결과처리",msg);
+            }catch (err){
+                console.log("에러발생", err);
+                }
+                
+            }
+            run();
+    </script>
+</body>
+</html>

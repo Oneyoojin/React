@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        class test7 {
+            //constructor(생성자) 함수로 전달받은 데이터를 할당하거나, 초기화 합니다.특수한 함수는 클래스 안에 한 개만 존재
+            constructor(name, age){
+                this.name = name; //현재 인스턴스에 대한 자신을 가리키는것.
+                this.age = age;
+            }
+            viewSample(){ // 메서드.
+                console.log(`하이, 안녕하세요.${this.name} ${this.age}살 입니다.`);
+            }
+        }
+        //상속 (부모의 기능을 쓰겠다.) 부모는 자식을 쓸 수 없음.
+        class stest7 extends test7{
+            constructor (name, age, addr){
+                super(name, age);                
+                this.addr = addr;
+            }
+
+            intro(){
+                 console.log(`${this.name} ${this.addr}에 삽니다.`);
+            }
+        }
+        const s = new stest7("길동","22","서울시")
+            s.intro();
+
+        class test1 {
+            constructor(number, score){
+                this.number = number;
+                this.score = score;
+            }
+            viewnumber(){
+                console.log(`제 점수${this.score}와 번호는${number}입니다.`);  
+            }
+        }
+        
+
+        
+
+
+        // const a1 = new test7("길동", "20"); //new를 통해서 메서드 생성.
+        // a1.viewSample();
+        
+        // function test7 (name, age){
+        //     this.name= name;
+        //     this.age = age;
+        // }
+
+        // //prototype은 “객체들이 메서드를 공유하기 위한 자바스크립트의 상속 구조
+        // test7.prototype.viewSample = function ()
+        // {
+        //     console.log(`하이, 안녕하세요.${this.name} ${this.age}살 입니다.`);
+        // }
+
+
+
+        //  const a1 = new test7("길동", "21"); 
+        //  console.log(a1);
+         
+    </script>
+</body>
+</html>
